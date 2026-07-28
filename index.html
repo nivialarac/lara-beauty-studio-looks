@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lara Beauty | Orçamento Personalizado</title>
+    <title>Lara Beauty | Consultoria de Orçamento</title>
     <!-- html2pdf library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
@@ -423,29 +423,6 @@
             margin-bottom: 10px;
         }
 
-        .option-card-text ul {
-            list-style: none;
-            padding-left: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .option-card-text li {
-            font-size: 0.85rem;
-            color: var(--text-main);
-            position: relative;
-            padding-left: 15px;
-        }
-
-        .option-card-text li::before {
-            content: '•';
-            color: var(--primary);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
-
         .option-card-text input[type="radio"] {
             position: absolute;
             top: 20px;
@@ -462,85 +439,58 @@
             box-shadow: 0 0 25px var(--accent-glow);
         }
 
-        .options-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 16px;
+        .options-list-simple {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
             margin-bottom: 25px;
         }
 
-        .option-card {
+        .option-item-simple {
             background: var(--input-bg);
             backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
             border: 1.5px solid var(--card-border);
-            border-radius: 16px;
-            padding: 18px;
+            border-radius: 14px;
+            padding: 16px 20px;
             cursor: pointer;
             position: relative;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-            min-height: 100px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
         }
 
-        .option-card:hover {
+        .option-item-simple:hover {
             border-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px var(--accent-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--accent-glow);
         }
 
-        .option-card h3 {
-            font-size: 0.95rem;
-            font-weight: 700;
+        .option-item-simple span {
+            font-size: 0.98rem;
+            font-weight: 600;
             color: var(--text-main);
-            line-height: 1.3;
-            font-family: 'Urbanist', sans-serif;
         }
 
-        .option-card input[type="radio"] {
-            position: absolute;
-            top: 12px;
-            right: 12px;
+        .option-item-simple input[type="radio"] {
             accent-color: var(--primary);
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             cursor: pointer;
         }
 
-        .option-card.selected {
+        .option-item-simple.selected {
             border-color: var(--card-selected-border);
             background: var(--card-selected-bg);
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-
-        .other-box {
-            margin-top: 15px;
-            display: none;
-        }
-
-        .other-box input {
-            width: 100%;
-            background: var(--card-bg);
-            border: 1.5px solid var(--primary);
-            border-radius: 12px;
-            padding: 14px 18px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            font-weight: 600;
-            outline: none;
             box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        /* Upload de Foto de Referência */
         .upload-section {
             background: var(--input-bg);
             backdrop-filter: blur(15px);
             border: 1.5px dashed var(--card-border);
             border-radius: 16px;
-            padding: 30px;
+            padding: 35px;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s;
@@ -564,13 +514,13 @@
         }
 
         .upload-icon {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
         }
 
         .upload-text {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-main);
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
 
         .upload-hint {
@@ -638,76 +588,138 @@
             box-shadow: 0 10px 25px var(--accent-glow);
         }
 
-        /* Template do PDF */
+        /* ---------------------------------------------------- */
+        /* NOVO DESIGN ELEGANTE E PROFISSIONAL PARA O PDF (A4) */
+        /* ---------------------------------------------------- */
         #pdf-template {
             display: none;
             background: #ffffff;
-            color: #111111;
-            padding: 40px;
+            color: #2d1e36;
+            padding: 45px;
             width: 100%;
-            max-width: 750px;
+            max-width: 800px;
+            font-family: 'Urbanist', sans-serif;
+            position: relative;
         }
 
-        #pdf-template h1 {
+        .pdf-header-container {
+            text-align: center;
+            border-bottom: 2px solid #f3e5f5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .pdf-header-container h1 {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 5px;
+            font-size: 2.8rem;
+            margin-bottom: 4px;
+            font-weight: 900;
+            letter-spacing: 1px;
         }
 
-        #pdf-template .pdf-subtitle {
-            text-align: center;
-            color: #666;
-            font-size: 0.8rem;
-            margin-bottom: 30px;
+        .pdf-header-container .pdf-subtitle {
+            color: #6b5b75;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            font-family: 'Urbanist', sans-serif;
+            letter-spacing: 3px;
+            font-weight: 700;
         }
 
-        .pdf-box {
-            background: #fdf8fb;
-            border-left: 4px solid #9c27b0;
-            padding: 20px;
-            border-radius: 0 8px 8px 0;
+        .pdf-client-card {
+            background: #faf5fa;
+            border: 1px solid #e1bee7;
+            border-radius: 12px;
+            padding: 18px 25px;
             margin-bottom: 25px;
-            font-family: 'Urbanist', sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .pdf-item {
-            margin-bottom: 12px;
-            font-size: 0.9rem;
-            line-height: 1.5;
+        .pdf-client-info div {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: #2d1e36;
         }
 
-        .pdf-item strong {
+        .pdf-client-info strong {
             color: #9c27b0;
-            display: inline-block;
-            width: 160px;
         }
 
-        .pdf-img-preview {
+        .pdf-section-title {
+            font-family: 'Elsie Swash Caps', serif;
+            color: #9c27b0;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 6px;
+        }
+
+        .pdf-grid-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .pdf-summary-item {
+            background: #fdfafc;
+            border: 1px solid #f3e5f5;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .pdf-summary-item span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #6b5b75;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .pdf-summary-item strong {
+            font-size: 0.95rem;
+            color: #2d1e36;
+        }
+
+        .pdf-reference-box {
+            background: #faf5fa;
+            border: 1.5px solid #e1bee7;
+            border-radius: 12px;
+            padding: 20px;
             text-align: center;
-            margin-top: 15px;
+            margin-top: 20px;
+        }
+
+        .pdf-reference-box h3 {
+            font-family: 'Elsie Swash Caps', serif;
+            color: #9c27b0;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
         }
 
         .pdf-img-preview img {
-            max-width: 140px;
-            max-height: 140px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
+            max-width: 260px;
+            max-height: 260px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid #ab47bc;
+            box-shadow: 0 4px 15px rgba(156, 39, 176, 0.2);
+            object-fit: contain;
         }
 
         .pdf-footer {
             text-align: center;
             font-size: 0.75rem;
-            color: #777;
-            margin-top: 40px;
+            color: #888888;
+            margin-top: 35px;
             border-top: 1px solid #eee;
-            padding-top: 20px;
-            line-height: 1.5;
-            font-family: 'Urbanist', sans-serif;
+            padding-top: 15px;
+            line-height: 1.4;
         }
 
         @media (max-width: 768px) {
@@ -761,17 +773,17 @@
             </div>
         </div>
 
-        <!-- TELA 2: QUESTIONÁRIO DE MAQUIAGEM OBJETIVO PARA ORÇAMENTO -->
+        <!-- TELA 2: QUESTIONÁRIO DE CONSULTORIA DE ORÇAMENTO (7 ETAPAS) -->
         <div class="screen" id="screenQuiz">
             <div class="quiz-header">
-                <h2>Lara Beauty — Orçamento Personalizado</h2>
+                <h2>Lara Beauty — Consultoria de Orçamento</h2>
                 <div class="client-tag">Cliente: <span id="displayName"></span></div>
             </div>
 
             <div class="progress-wrapper">
                 <div class="progress-info">
-                    <span id="progressStepText">Etapa 1 de 5</span>
-                    <span id="progressPercent">20%</span>
+                    <span id="progressStepText">Etapa 1 de 7</span>
+                    <span id="progressPercent">14%</span>
                 </div>
                 <div class="progress-bar-container">
                     <div class="progress-bar-fill" id="progressBar"></div>
@@ -780,103 +792,154 @@
 
             <form id="makeupForm">
                 
-                <!-- ETAPA 1: ESTILO PRINCIPAL DO LOOK -->
+                <!-- ETAPA 1: ESTILO -->
                 <div class="step-content active" data-step="1">
-                    <div class="step-title"><span>01.</span> Estilo Principal do Look</div>
+                    <div class="step-title"><span>01.</span> Qual estilo de maquiagem você deseja?</div>
                     <div class="options-grid-list">
                         
                         <label class="option-card-text">
-                            <input type="radio" name="estilo" value="Maquiagem Natural" required>
-                            <h3>Maquiagem Natural</h3>
-                            <p>Este tipo de maquiagem garante naturalidade para o rosto, tons mais leves e neutros. Entre suas principais características estão:</p>
-                            <ul>
-                                <li>Realce da beleza natural;</li>
-                                <li>Glow up;</li>
-                                <li>Aspecto saudável da pele.</li>
-                            </ul>
+                            <input type="radio" name="estilo" value="Maquiagem Natural (Fresh/Leve)" required>
+                            <h3>🌿 Maquiagem Natural (Fresh/Leve)</h3>
+                            <p>Ideal para quem deseja um visual leve, com aparência de “pele bonita”, pouca marcação e realce sutil dos traços. Indicada para ensaios, eventos durante o dia ou para quem prefere um resultado discreto.</p>
                         </label>
 
                         <label class="option-card-text">
-                            <input type="radio" name="estilo" value="Maquiagem Colorida">
-                            <h3>Maquiagem Colorida</h3>
-                            <p>Uso de cores vibrantes e/ou diversas.</p>
+                            <input type="radio" name="estilo" value="Maquiagem Social (Clássica)">
+                            <h3>✨ Maquiagem Social (Clássica)</h3>
+                            <p>Equilibra elegância e sofisticação. A pele possui acabamento mais refinado, olhos e lábios recebem maior destaque, sem exageros. É a opção mais escolhida para festas, formaturas e casamentos.</p>
                         </label>
 
                         <label class="option-card-text">
-                            <input type="radio" name="estilo" value="Maquiagem Social">
-                            <h3>Maquiagem Social</h3>
-                            <p>Maquiagem mais elaborada focada em eventos e festas.</p>
+                            <input type="radio" name="estilo" value="Maquiagem Glam (Sofisticada)">
+                            <h3>💎 Maquiagem Glam (Sofisticada)</h3>
+                            <p>Visual mais elaborado, com maior definição dos olhos, contorno, iluminação e acabamento impecável. Pode incluir cílios volumosos, brilho e técnicas mais marcantes.</p>
                         </label>
 
-                    </div>
+                        <label class="option-card-text">
+                            <input type="radio" name="estilo" value="Maquiagem Marcante">
+                            <h3>🔥 Maquiagem Marcante</h3>
+                            <p>Indicada para quem deseja um visual intenso, com olhos bem destacados, delineados, esfumados profundos, glitter ou cores vibrantes. Ideal para eventos noturnos e produções de impacto.</p>
+                        </label>
 
-                    <div class="other-box" id="other-estilo-box">
-                        <input type="text" id="other-estilo-text" placeholder="Descreva o estilo principal desejado...">
                     </div>
                 </div>
 
-                <!-- ETAPA 2: PRODUTOS PARA A PELE -->
+                <!-- ETAPA 2: COBERTURA -->
                 <div class="step-content" data-step="2">
-                    <div class="step-title"><span>02.</span> Cobertura e Acabamento da Pele</div>
-                    <div class="options-grid">
-                        <label class="option-card">
-                            <input type="radio" name="pele" value="Alta Cobertura Matte (Pele Blindada)" required>
-                            <h3>Alta Cobertura Matte (Blindada)</h3>
+                    <div class="step-title"><span>02.</span> Qual nível de cobertura você prefere?</div>
+                    <div class="options-list-simple">
+                        <label class="option-item-simple">
+                            <span>Leve (aspecto natural)</span>
+                            <input type="radio" name="cobertura" value="Leve (aspecto natural)" required>
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="pele" value="Média Cobertura com Glow Hidratado">
-                            <h3>Média Cobertura com Glow</h3>
+                        <label class="option-item-simple">
+                            <span>Média</span>
+                            <input type="radio" name="cobertura" value="Média">
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="pele" value="Leve e Natural (Skin Tint / Acabamento Fresco)">
-                            <h3>Leve e Natural (Skin Tint)</h3>
+                        <label class="option-item-simple">
+                            <span>Alta cobertura</span>
+                            <input type="radio" name="cobertura" value="Alta cobertura">
                         </label>
                     </div>
                 </div>
 
-                <!-- ETAPA 3: COMPLEXIDADE DOS OLHOS (DETERMINA TEMPO) -->
+                <!-- ETAPA 3: OLHOS -->
                 <div class="step-content" data-step="3">
-                    <div class="step-title"><span>03.</span> Técnica para os Olhos</div>
-                    <div class="options-grid">
-                        <label class="option-card">
-                            <input type="radio" name="olhos" value="Esfumado Neutro Simples + Delineado Básico" required>
-                            <h3>Esfumado Simples + Delineado</h3>
+                    <div class="step-title"><span>03.</span> Como você prefere os olhos?</div>
+                    <div class="options-list-simple">
+                        <label class="option-item-simple">
+                            <span>Bem discretos</span>
+                            <input type="radio" name="olhos" value="Bem discretos" required>
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="olhos" value="Smokey Eye / Cut Crease Elaborado (Técnica Avançada)">
-                            <h3>Smokey Eye / Cut Crease Avançado</h3>
+                        <label class="option-item-simple">
+                            <span>Esfumado leve</span>
+                            <input type="radio" name="olhos" value="Esfumado leve">
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="olhos" value="Sombra Iluminada / Glow / Pálpebra Luz">
-                            <h3>Pálpebra Luz / Glow Iluminado</h3>
+                        <label class="option-item-simple">
+                            <span>Esfumado clássico</span>
+                            <input type="radio" name="olhos" value="Esfumado clássico">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Bem marcantes</span>
+                            <input type="radio" name="olhos" value="Bem marcantes">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Ainda não decidi</span>
+                            <input type="radio" name="olhos" value="Ainda não decidi">
                         </label>
                     </div>
                 </div>
 
-                <!-- ETAPA 4: FINALIZAÇÃO (CÍLIOS E LÁBIOS) -->
+                <!-- ETAPA 4: BRILHO -->
                 <div class="step-content" data-step="4">
-                    <div class="step-title"><span>04.</span> Finalização (Cílios e Lábios)</div>
-                    <div class="options-grid">
-                        <label class="option-card">
-                            <input type="radio" name="finalizacao" value="Cílios Postiços Volumosos + Batom de Longa Duração (Matte)" required>
-                            <h3>Cílios Volumosos + Matte</h3>
+                    <div class="step-title"><span>04.</span> Deseja brilho?</div>
+                    <div class="options-list-simple">
+                        <label class="option-item-simple">
+                            <span>Não</span>
+                            <input type="radio" name="brilho" value="Não" required>
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="finalizacao" value="Cílios Fio a Fio Gatinho + Gloss Labial com Volume">
-                            <h3>Fio a Fio + Gloss Volume</h3>
+                        <label class="option-item-simple">
+                            <span>Apenas um brilho discreto</span>
+                            <input type="radio" name="brilho" value="Apenas um brilho discreto">
                         </label>
-                        <label class="option-card">
-                            <input type="radio" name="finalizacao" value="Cílios Naturais com Rímel + Batom Nude / Vermelho Clássico">
-                            <h3>Cílios Naturais + Nude/Vermelho</h3>
+                        <label class="option-item-simple">
+                            <span>Sim, bastante brilho</span>
+                            <input type="radio" name="brilho" value="Sim, bastante brilho">
                         </label>
                     </div>
                 </div>
 
-                <!-- ETAPA 5: FOTO DE REFERÊNCIA -->
+                <!-- ETAPA 5: CÍLIOS -->
                 <div class="step-content" data-step="5">
-                    <div class="step-title"><span>05.</span> Foto de Referência (Inspiração)</div>
+                    <div class="step-title"><span>05.</span> Você pretende usar cílios postiços?</div>
+                    <div class="options-list-simple">
+                        <label class="option-item-simple">
+                            <span>Não</span>
+                            <input type="radio" name="cilios" value="Não" required>
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Sim, naturais</span>
+                            <input type="radio" name="cilios" value="Sim, naturais">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Sim, volumosos</span>
+                            <input type="radio" name="cilios" value="Sim, volumosos">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Ainda não sei</span>
+                            <input type="radio" name="cilios" value="Ainda não sei">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ETAPA 6: PELE ACABAMENTO -->
+                <div class="step-content" data-step="6">
+                    <div class="step-title"><span>06.</span> Como você prefere a pele?</div>
+                    <div class="options-list-simple">
+                        <label class="option-item-simple">
+                            <span>Bem natural</span>
+                            <input type="radio" name="pele_acabamento" value="Bem natural" required>
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Natural com leve iluminação</span>
+                            <input type="radio" name="pele_acabamento" value="Natural com leve iluminação">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Acabamento sofisticado</span>
+                            <input type="radio" name="pele_acabamento" value="Acabamento sofisticado">
+                        </label>
+                        <label class="option-item-simple">
+                            <span>Bem iluminada (Glow)</span>
+                            <input type="radio" name="pele_acabamento" value="Bem iluminada (Glow)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ETAPA 7: FOTO DE REFERÊNCIA -->
+                <div class="step-content" data-step="7">
+                    <div class="step-title"><span>07.</span> Existe alguma referência de maquiagem que você gostaria de seguir?</div>
                     <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">
-                        Você possui alguma foto de referência para a maquiagem? Caso tenha, faça o upload abaixo para que a profissional analise os detalhes e o tempo estimado de execução.
+                        Envie uma foto de referência ou print da maquiagem desejada para análise da profissional.
                     </p>
                     
                     <div class="upload-section">
@@ -904,36 +967,70 @@
 
     </div>
 
-    <!-- Template Oculto para o PDF -->
+    <!-- ---------------------------------------------------- -->
+    <!-- TEMPLATE DO PDF REFORÇADO E COM VISUAL SOFISTICADO -->
+    <!-- ---------------------------------------------------- -->
     <div id="pdf-template">
-        <h1>Lara Beauty</h1>
-        <div class="pdf-subtitle">Resumo do Look Personalizado para Orçamento</div>
+        <div class="pdf-header-container">
+            <h1>Lara Beauty</h1>
+            <div class="pdf-subtitle">Resumo de Consultoria & Orçamento</div>
+        </div>
         
-        <div class="pdf-box">
-            <div class="pdf-item"><strong>Cliente:</strong> <span id="res-name"></span></div>
-            <div class="pdf-item"><strong>WhatsApp:</strong> <span id="res-phone"></span></div>
-            <div class="pdf-item"><strong>Estilo Principal:</strong> <span id="res-estilo"></span></div>
-            <div class="pdf-item"><strong>Pele (Cobertura):</strong> <span id="res-pele"></span></div>
-            <div class="pdf-item"><strong>Olhos (Técnica):</strong> <span id="res-olhos"></span></div>
-            <div class="pdf-item"><strong>Finalização:</strong> <span id="res-finalizacao"></span></div>
-            <div class="pdf-item" id="pdf-ref-container" style="display: none; margin-top: 15px;">
-                <strong>Foto de Referência:</strong>
-                <div class="pdf-img-preview">
-                    <img id="pdfPreviewImg" src="" alt="Foto de Referência">
-                </div>
+        <div class="pdf-client-card">
+            <div class="pdf-client-info">
+                <div><strong>Cliente:</strong> <span id="res-name"></span></div>
+                <div><strong>WhatsApp:</strong> <span id="res-phone"></span></div>
+            </div>
+            <div style="font-size: 0.8rem; color: #9c27b0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                ✨ Studio Exclusivo
+            </div>
+        </div>
+
+        <div class="pdf-section-title">Preferências do Look</div>
+        <div class="pdf-grid-summary">
+            <div class="pdf-summary-item">
+                <span>Estilo Desejado</span>
+                <strong id="res-estilo"></strong>
+            </div>
+            <div class="pdf-summary-item">
+                <span>Nível de Cobertura</span>
+                <strong id="res-cobertura"></strong>
+            </div>
+            <div class="pdf-summary-item">
+                <span>Estilo dos Olhos</span>
+                <strong id="res-olhos"></strong>
+            </div>
+            <div class="pdf-summary-item">
+                <span>Intensidade de Brilho</span>
+                <strong id="res-brilho"></strong>
+            </div>
+            <div class="pdf-summary-item">
+                <span>Cílios Postiços</span>
+                <strong id="res-cilios"></strong>
+            </div>
+            <div class="pdf-summary-item">
+                <span>Acabamento da Pele</span>
+                <strong id="res-pele"></strong>
+            </div>
+        </div>
+        
+        <div class="pdf-reference-box" id="pdf-ref-container" style="display: none;">
+            <h3>📸 Foto de Referência da Cliente</h3>
+            <div class="pdf-img-preview">
+                <img id="pdfPreviewImg" src="" alt="Foto de Referência">
             </div>
         </div>
         
         <div class="pdf-footer">
-            Este documento foi gerado automaticamente pelo sistema Lara Beauty.<br>
-            Envie este PDF para a profissional para receber o seu orçamento detalhado!
+            Este documento foi gerado automaticamente pelo sistema de consultoria Lara Beauty.<br>
+            Apresente este resumo à profissional para definir o tempo de execução e orçamento final!
         </div>
     </div>
 
     <script>
         let currentStep = 1;
-        const totalSteps = 5;
-        const stepsList = ['estilo', 'pele', 'olhos', 'finalizacao', 'foto'];
+        const totalSteps = 7;
+        const stepsList = ['estilo', 'cobertura', 'olhos', 'brilho', 'cilios', 'pele_acabamento', 'foto'];
         let uploadedImageBase64 = null;
 
         function toggleTheme() {
@@ -979,48 +1076,30 @@
             }
         }
 
-        // Seleção de cards
-        ['estilo', 'pele', 'olhos', 'finalizacao'].forEach(stepName => {
+        // Seleção de cards / itens simples
+        ['estilo', 'cobertura', 'olhos', 'brilho', 'cilios', 'pele_acabamento'].forEach(stepName => {
             const radios = document.querySelectorAll(`input[name="${stepName}"]`);
             radios.forEach(radio => {
                 radio.addEventListener('change', () => {
                     document.querySelectorAll(`input[name="${stepName}"]`).forEach(r => {
-                        const card = r.closest(stepName === 'estilo' ? '.option-card-text' : '.option-card');
-                        if (card) card.classList.remove('selected');
+                        const el = r.closest(stepName === 'estilo' ? '.option-card-text' : '.option-item-simple');
+                        if (el) el.classList.remove('selected');
                     });
                     
-                    const selectedCard = radio.closest(stepName === 'estilo' ? '.option-card-text' : '.option-card');
-                    if (selectedCard) selectedCard.classList.add('selected');
-
-                    const otherBox = document.getElementById(`other-${stepName}-box`);
-                    if (otherBox) {
-                        if (radio.value === 'Outro') {
-                            otherBox.style.display = 'block';
-                            document.getElementById(`other-${stepName}-text`).focus();
-                        } else {
-                            otherBox.style.display = 'none';
-                        }
-                    }
+                    const selectedEl = radio.closest(stepName === 'estilo' ? '.option-card-text' : '.option-item-simple');
+                    if (selectedEl) selectedEl.classList.add('selected');
                 });
             });
         });
 
         function changeStep(direction) {
-            if (direction === 1 && currentStep <= 4) {
+            if (direction === 1 && currentStep <= 6) {
                 const currentStepName = stepsList[currentStep - 1];
                 const selectedOption = document.querySelector(`input[name="${currentStepName}"]:checked`);
                 
                 if (!selectedOption) {
                     alert('Por favor, selecione uma opção para continuar.');
                     return;
-                }
-                if (selectedOption.value === 'Outro') {
-                    const customText = document.getElementById(`other-${currentStepName}-text`).value.trim();
-                    if (!customText) {
-                        alert('Por favor, preencha o campo "Outro" com a sua preferência.');
-                        document.getElementById(`other-${currentStepName}-text`).focus();
-                        return;
-                    }
                 }
             }
 
@@ -1059,12 +1138,7 @@
 
         function getChoiceValue(stepName) {
             const selected = document.querySelector(`input[name="${stepName}"]:checked`);
-            if (!selected) return 'Não informado';
-            if (selected.value === 'Outro') {
-                const customText = document.getElementById(`other-${stepName}-text`).value.trim();
-                return customText ? `Outro: ${customText}` : 'Outro (Não especificado)';
-            }
-            return selected.value;
+            return selected ? selected.value : 'Não informado';
         }
 
         function generatePDF() {
@@ -1074,9 +1148,11 @@
             document.getElementById('res-name').innerText = name;
             document.getElementById('res-phone').innerText = phone;
             document.getElementById('res-estilo').innerText = getChoiceValue('estilo');
-            document.getElementById('res-pele').innerText = getChoiceValue('pele');
+            document.getElementById('res-cobertura').innerText = getChoiceValue('cobertura');
             document.getElementById('res-olhos').innerText = getChoiceValue('olhos');
-            document.getElementById('res-finalizacao').innerText = getChoiceValue('finalizacao');
+            document.getElementById('res-brilho').innerText = getChoiceValue('brilho');
+            document.getElementById('res-cilios').innerText = getChoiceValue('cilios');
+            document.getElementById('res-pele').innerText = getChoiceValue('pele_acabamento');
 
             if (uploadedImageBase64) {
                 document.getElementById('pdfPreviewImg').src = uploadedImageBase64;
@@ -1090,7 +1166,7 @@
 
             const opt = {
                 margin:       15,
-                filename:     `orcamento_lara_beauty_${name.replace(/\s+/g, '_').toLowerCase()}.pdf`,
+                filename:     `consultoria_orcamento_lara_beauty_${name.replace(/\s+/g, '_').toLowerCase()}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2, useCORS: true },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -1098,7 +1174,7 @@
 
             html2pdf().from(element).set(opt).save().then(() => {
                 element.style.display = 'none';
-                alert('Seu PDF de orçamento foi gerado e baixado com sucesso! Envie para a Lara para validação.');
+                alert('Seu PDF de consultoria foi gerado e baixado com sucesso! Envie para a Lara para validar o orçamento e tempo.');
             });
         }
     </script>
