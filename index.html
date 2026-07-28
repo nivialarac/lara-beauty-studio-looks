@@ -715,7 +715,7 @@
             display: none;
             background: #ffffff;
             color: #2d1e36;
-            padding: 12px 18px;
+            padding: 10px 14px;
             width: 100%;
             max-width: 750px;
             font-family: 'Urbanist', sans-serif;
@@ -726,21 +726,21 @@
         .pdf-header-container {
             text-align: center;
             border-bottom: 1.5px solid #f3e5f5;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .pdf-header-container h1 {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 1.5rem;
-            margin-bottom: 1px;
+            font-size: 1.3rem;
+            margin-bottom: 0px;
             font-weight: 900;
         }
 
         .pdf-header-container .pdf-subtitle {
             color: #6b5b75;
-            font-size: 0.6rem;
+            font-size: 0.55rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 700;
@@ -749,16 +749,16 @@
         .pdf-client-card {
             background: #faf5fa;
             border: 1px solid #e1bee7;
-            border-radius: 5px;
-            padding: 5px 12px;
-            margin-bottom: 8px;
+            border-radius: 4px;
+            padding: 4px 10px;
+            margin-bottom: 6px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .pdf-client-info div {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             margin-bottom: 1px;
             color: #2d1e36;
         }
@@ -770,29 +770,29 @@
         .pdf-section-title {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 0.85rem;
-            margin-bottom: 5px;
+            font-size: 0.78rem;
+            margin-bottom: 4px;
             border-bottom: 1px solid #f0f0f0;
             padding-bottom: 2px;
         }
 
         .pdf-grid-summary {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-            margin-bottom: 8px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 6px;
         }
 
         .pdf-summary-item {
             background: #fdfafc;
             border: 1px solid #f3e5f5;
             border-radius: 4px;
-            padding: 5px 7px;
+            padding: 4px 6px;
         }
 
         .pdf-summary-item span {
             display: block;
-            font-size: 0.55rem;
+            font-size: 0.52rem;
             text-transform: uppercase;
             color: #6b5b75;
             font-weight: 700;
@@ -801,7 +801,7 @@
         }
 
         .pdf-summary-item strong {
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             color: #2d1e36;
             line-height: 1.1;
             display: block;
@@ -810,10 +810,10 @@
         .pdf-reference-box {
             background: #faf5fa;
             border: 1px solid #e1bee7;
-            border-radius: 5px;
-            padding: 5px;
+            border-radius: 4px;
+            padding: 4px;
             text-align: center;
-            margin-top: 5px;
+            margin-top: 4px;
             page-break-inside: avoid;
             break-inside: avoid;
         }
@@ -821,28 +821,28 @@
         .pdf-reference-box h3 {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 0.75rem;
-            margin-bottom: 3px;
+            font-size: 0.7rem;
+            margin-bottom: 2px;
         }
 
         .pdf-img-preview img {
-            max-width: 70px;
-            max-height: 70px;
+            max-width: 55px;
+            max-height: 55px;
             width: auto;
             height: auto;
-            border-radius: 4px;
+            border-radius: 3px;
             border: 1px solid #ab47bc;
             object-fit: contain;
         }
 
         .pdf-footer {
             text-align: center;
-            font-size: 0.58rem;
+            font-size: 0.55rem;
             color: #888888;
-            margin-top: 8px;
+            margin-top: 6px;
             border-top: 1px solid #eee;
-            padding-top: 5px;
-            line-height: 1.15;
+            padding-top: 4px;
+            line-height: 1.1;
         }
 
         @media (max-width: 768px) {
@@ -1122,7 +1122,7 @@
                 <div><strong>Cliente:</strong> <span id="res-name"></span></div>
                 <div><strong>Data do Atendimento:</strong> <span id="res-date"></span></div>
             </div>
-            <div style="font-size: 0.68rem; color: #9c27b0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+            <div style="font-size: 0.62rem; color: #9c27b0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
                 ✨ Studio Exclusivo
             </div>
         </div>
@@ -1368,7 +1368,7 @@
             element.style.display = 'block';
 
             const opt = {
-                margin:       5,
+                margin:       4,
                 filename:     `consultoria_orcamento_lara_beauty_${name.replace(/\s+/g, '_').toLowerCase()}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2, useCORS: true },
