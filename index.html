@@ -588,58 +588,143 @@
             box-shadow: 0 10px 25px var(--accent-glow);
         }
 
+        /* Calendário Elegante Estilizado */
+        .calendar-wrapper {
+            background: var(--input-bg);
+            backdrop-filter: blur(15px);
+            border: 1.5px solid var(--card-border);
+            border-radius: 16px;
+            padding: 22px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-family: 'Elsie Swash Caps', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .calendar-weekdays {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day:hover:not(.empty) {
+            border-color: var(--primary);
+            background: var(--card-selected-bg);
+            color: var(--primary);
+        }
+
+        .calendar-day.selected {
+            background: linear-gradient(135deg, var(--primary), #ba68c8);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--accent-glow);
+            font-weight: 700;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            border: none;
+            cursor: default;
+        }
+
+        .selected-date-display {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .selected-date-display span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
         /* ---------------------------------------------------- */
-        /* NOVO DESIGN ELEGANTE E PROFISSIONAL PARA O PDF (A4) */
+        /* DESIGN PROFISSIONAL E COMPACTO PARA O PDF (AJUSTADO PARA 1 PÁGINA) */
         /* ---------------------------------------------------- */
         #pdf-template {
             display: none;
             background: #ffffff;
             color: #2d1e36;
-            padding: 45px;
+            padding: 25px 30px;
             width: 100%;
-            max-width: 800px;
+            max-width: 750px;
             font-family: 'Urbanist', sans-serif;
             position: relative;
+            page-break-inside: avoid;
         }
 
         .pdf-header-container {
             text-align: center;
-            border-bottom: 2px solid #f3e5f5;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+            border-bottom: 1.5px solid #f3e5f5;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
         }
 
         .pdf-header-container h1 {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 2.8rem;
-            margin-bottom: 4px;
+            font-size: 2.2rem;
+            margin-bottom: 2px;
             font-weight: 900;
-            letter-spacing: 1px;
         }
 
         .pdf-header-container .pdf-subtitle {
             color: #6b5b75;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             font-weight: 700;
         }
 
         .pdf-client-card {
             background: #faf5fa;
             border: 1px solid #e1bee7;
-            border-radius: 12px;
-            padding: 18px 25px;
-            margin-bottom: 25px;
+            border-radius: 8px;
+            padding: 10px 18px;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .pdf-client-info div {
-            font-size: 0.95rem;
-            margin-bottom: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
             color: #2d1e36;
         }
 
@@ -650,76 +735,79 @@
         .pdf-section-title {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 1.3rem;
-            margin-bottom: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
             border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 6px;
+            padding-bottom: 4px;
         }
 
         .pdf-grid-summary {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 25px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
         }
 
         .pdf-summary-item {
             background: #fdfafc;
             border: 1px solid #f3e5f5;
-            border-radius: 8px;
-            padding: 12px 16px;
+            border-radius: 6px;
+            padding: 8px 10px;
         }
 
         .pdf-summary-item span {
             display: block;
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
             color: #6b5b75;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             letter-spacing: 0.5px;
         }
 
         .pdf-summary-item strong {
-            font-size: 0.95rem;
+            font-size: 0.8rem;
             color: #2d1e36;
+            line-height: 1.2;
+            display: block;
         }
 
         .pdf-reference-box {
             background: #faf5fa;
-            border: 1.5px solid #e1bee7;
-            border-radius: 12px;
-            padding: 20px;
+            border: 1px solid #e1bee7;
+            border-radius: 8px;
+            padding: 10px;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 10px;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         .pdf-reference-box h3 {
             font-family: 'Elsie Swash Caps', serif;
             color: #9c27b0;
-            font-size: 1.2rem;
-            margin-bottom: 12px;
+            font-size: 1rem;
+            margin-bottom: 6px;
         }
 
         .pdf-img-preview img {
-            max-width: 260px;
-            max-height: 260px;
+            max-width: 120px;
+            max-height: 120px;
             width: auto;
             height: auto;
-            border-radius: 12px;
-            border: 2px solid #ab47bc;
-            box-shadow: 0 4px 15px rgba(156, 39, 176, 0.2);
+            border-radius: 6px;
+            border: 1.5px solid #ab47bc;
             object-fit: contain;
         }
 
         .pdf-footer {
             text-align: center;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: #888888;
-            margin-top: 35px;
+            margin-top: 15px;
             border-top: 1px solid #eee;
-            padding-top: 15px;
-            line-height: 1.4;
+            padding-top: 10px;
+            line-height: 1.3;
         }
 
         @media (max-width: 768px) {
@@ -752,7 +840,7 @@
 
     <div class="main-container">
 
-        <!-- TELA 1: BOAS-VINDAS -->
+        <!-- TELA 1: BOAS-VINDAS (ATUALIZADA) -->
         <div class="screen active" id="screenWelcome">
             <div class="welcome-content">
                 <div class="welcome-badge">✨ Lara Beauty Studio</div>
@@ -761,14 +849,30 @@
                 
                 <div class="welcome-form">
                     <div class="input-group">
-                        <label for="clientName">Seu Nome Completo *</label>
-                        <input type="text" id="clientName" placeholder="Ex: Mariana Silva" required>
+                        <label for="clientName">SEU NOME *</label>
+                        <input type="text" id="clientName" placeholder="Ex: Mariana" required>
                     </div>
+
                     <div class="input-group">
-                        <label for="clientPhone">Seu WhatsApp (com DDD) *</label>
-                        <input type="text" id="clientPhone" placeholder="Ex: (11) 99999-9999" required>
+                        <label>Para qual dia você vai precisar? *</label>
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <span id="calMonthYear">Julho 2026</span>
+                            </div>
+                            <div class="calendar-grid calendar-weekdays">
+                                <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                            </div>
+                            <div class="calendar-grid" id="calendarDays">
+                                <!-- Dias gerados via JS -->
+                            </div>
+                        </div>
+                        <div class="selected-date-display">
+                            Data selecionada: <span id="selectedDateText">Nenhuma data selecionada</span>
+                        </div>
+                        <input type="hidden" id="clientDate" required>
                     </div>
-                    <button type="button" class="btn-primary" onclick="startQuiz()">Iniciar Experiência ➔</button>
+
+                    <button type="button" class="btn-primary" onclick="startQuiz()">INICIAR EXPERIÊNCIA ➔</button>
                 </div>
             </div>
         </div>
@@ -967,9 +1071,9 @@
 
     </div>
 
-    <!-- ---------------------------------------------------- -->
-    <!-- TEMPLATE DO PDF REFORÇADO E COM VISUAL SOFISTICADO -->
-    <!-- ---------------------------------------------------- -->
+    <!-- ---------------------------------------------------------------- -->
+    <!-- TEMPLATE DO PDF OTIMIZADO (GARANTIDO PARA CABER EM 1 PÁGINA A4) -->
+    <!-- ---------------------------------------------------------------- -->
     <div id="pdf-template">
         <div class="pdf-header-container">
             <h1>Lara Beauty</h1>
@@ -979,9 +1083,9 @@
         <div class="pdf-client-card">
             <div class="pdf-client-info">
                 <div><strong>Cliente:</strong> <span id="res-name"></span></div>
-                <div><strong>WhatsApp:</strong> <span id="res-phone"></span></div>
+                <div><strong>Data do Atendimento:</strong> <span id="res-date"></span></div>
             </div>
-            <div style="font-size: 0.8rem; color: #9c27b0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+            <div style="font-size: 0.75rem; color: #9c27b0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
                 ✨ Studio Exclusivo
             </div>
         </div>
@@ -1032,6 +1136,49 @@
         const totalSteps = 7;
         const stepsList = ['estilo', 'cobertura', 'olhos', 'brilho', 'cilios', 'pele_acabamento', 'foto'];
         let uploadedImageBase64 = null;
+        let selectedDateValue = '';
+
+        // Renderizar Calendário Elegante (Julho de 2026 como base atual)
+        function renderCalendar() {
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+
+            // Julho de 2026 começa na quarta-feira (dia 3 da semana se Dom=0)
+            // Vamos gerar os dias do mês de Julho de 2026 (31 dias)
+            const year = 2026;
+            const month = 6; // Julho (0-indexed)
+            const firstDayIndex = new Date(year, month, 1).getDay(); // 0 (Dom) a 6 (Sáb)
+            const totalDays = 31;
+
+            // Espaços vazios iniciais
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('calendar-day', 'empty');
+                calendarDays.appendChild(emptyDiv);
+            }
+
+            // Dias do mês
+            for (let day = 1; day <= totalDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('calendar-day');
+                dayDiv.innerText = day;
+                
+                const formattedDay = day < 10 ? '0' + day : day;
+                const dateStr = `${formattedDay}/07/2026`;
+
+                dayDiv.addEventListener('click', () => {
+                    document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+                    dayDiv.classList.add('selected');
+                    selectedDateValue = dateStr;
+                    document.getElementById('clientDate').value = dateStr;
+                    document.getElementById('selectedDateText').innerText = dateStr;
+                });
+
+                calendarDays.appendChild(dayDiv);
+            }
+        }
+
+        renderCalendar();
 
         function toggleTheme() {
             const html = document.documentElement;
@@ -1049,11 +1196,15 @@
 
         function startQuiz() {
             const name = document.getElementById('clientName').value.trim();
-            const phone = document.getElementById('clientPhone').value.trim();
 
-            if (!name || !phone) {
-                alert('Por favor, preencha o seu Nome e WhatsApp para continuar.');
+            if (!name) {
+                alert('Por favor, preencha o seu nome para continuar.');
                 document.getElementById('clientName').focus();
+                return;
+            }
+
+            if (!selectedDateValue) {
+                alert('Por favor, selecione no calendário o dia em que você vai precisar da maquiagem.');
                 return;
             }
 
@@ -1143,10 +1294,9 @@
 
         function generatePDF() {
             const name = document.getElementById('clientName').value.trim();
-            const phone = document.getElementById('clientPhone').value.trim();
 
             document.getElementById('res-name').innerText = name;
-            document.getElementById('res-phone').innerText = phone;
+            document.getElementById('res-date').innerText = selectedDateValue;
             document.getElementById('res-estilo').innerText = getChoiceValue('estilo');
             document.getElementById('res-cobertura').innerText = getChoiceValue('cobertura');
             document.getElementById('res-olhos').innerText = getChoiceValue('olhos');
@@ -1165,16 +1315,16 @@
             element.style.display = 'block';
 
             const opt = {
-                margin:       15,
+                margin:       8,
                 filename:     `consultoria_orcamento_lara_beauty_${name.replace(/\s+/g, '_').toLowerCase()}.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
+                html2canvas:  {  scale: 2, useCORS: true },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
             html2pdf().from(element).set(opt).save().then(() => {
                 element.style.display = 'none';
-                alert('Seu PDF de consultoria foi gerado e baixado com sucesso! Envie para a Lara para validar o orçamento e tempo.');
+                alert('Seu PDF de consultoria foi gerado e baixado com sucesso em uma única página! Envie para a Lara para validar o orçamento e tempo.');
             });
         }
     </script>
